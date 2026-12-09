@@ -178,3 +178,12 @@ jobs:
             echo "Android emulator ready and HorizonTravel installed"
 
             CI=true npm test
+
+      - name: Publish mobile failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: mobile-failure-diagnostics
+          path: reports/diagnostics/**/application-state.json
+          retention-days: 3
+          if-no-files-found: warn
