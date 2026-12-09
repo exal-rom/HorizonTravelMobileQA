@@ -1,3 +1,4 @@
+import diagnostics from './test/utils/failureDiagnostics.js';
 
 const isCI = process.env.CI === 'true';
 
@@ -33,6 +34,16 @@ export const config = {
 
     mochaOpts: {
         timeout: 60000
+    },
+
+    afterTest: async function (test, context, { passed }) {
+        if (!passed) {
+            try {
+                await diagnostics.captureFailureDiagnostics();
+            } catch (error) {
+                console.warn('[Diagnostics] Collection failed');
+            }
+        }
     },
 
     services: [
